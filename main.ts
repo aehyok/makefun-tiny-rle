@@ -25,6 +25,12 @@ export function parseInput(text: string): number[][] {
 
 const INPUT = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const OUTPUT = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const note = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const sink = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const kept = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const dest = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const slot = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const hold = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
   writeFileSync(join(OUTPUT, name.slice(0, -2) + 'out'), parseInput(readFileSync(path, 'utf8')));
